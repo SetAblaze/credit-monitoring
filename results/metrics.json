@@ -1,0 +1,145 @@
+{
+  "train": 700,
+  "features": [
+    "checking",
+    "duration",
+    "history",
+    "purpose",
+    "amount",
+    "savings",
+    "employment",
+    "installment",
+    "guarantor",
+    "residence",
+    "property",
+    "age",
+    "other_loans",
+    "housing",
+    "credits",
+    "job",
+    "dependents",
+    "telephone",
+    "foreign_worker"
+  ],
+  "drift": {
+    "age": {
+      "stattest_name": "PSI",
+      "drift_score": 1.6326629617265183,
+      "stattest_threshold": 0.2,
+      "drift_detected": true
+    },
+    "risk": {
+      "stattest_name": "PSI",
+      "drift_score": 0.26096205045804766,
+      "stattest_threshold": 0.2,
+      "drift_detected": true
+    }
+  },
+  "reference": {
+    "n": 300,
+    "positives": 90,
+    "mean_age": 35.72666666666667,
+    "risk_rate": 0.3,
+    "flagged": 0.39,
+    "tn": 152,
+    "fp": 58,
+    "fn": 31,
+    "tp": 59,
+    "precision": 0.5042735042735043,
+    "recall": 0.6555555555555556,
+    "fpr": 0.2761904761904762,
+    "f1": 0.5700483091787439,
+    "groups": {
+      "female": {
+        "n": 101,
+        "positives": 35,
+        "mean_age": 31.623762376237625,
+        "risk_rate": 0.3465346534653465,
+        "flagged": 0.42574257425742573,
+        "tn": 47,
+        "fp": 19,
+        "fn": 11,
+        "tp": 24,
+        "precision": 0.5581395348837209,
+        "recall": 0.6857142857142857,
+        "fpr": 0.2878787878787879,
+        "f1": 0.6153846153846154
+      },
+      "male": {
+        "n": 199,
+        "positives": 55,
+        "mean_age": 37.80904522613066,
+        "risk_rate": 0.27638190954773867,
+        "flagged": 0.37185929648241206,
+        "tn": 105,
+        "fp": 39,
+        "fn": 20,
+        "tp": 35,
+        "precision": 0.47297297297297297,
+        "recall": 0.6363636363636364,
+        "fpr": 0.2708333333333333,
+        "f1": 0.5426356589147286
+      }
+    },
+    "absolute_gaps": {
+      "flagged": 0.05388327777501367,
+      "recall": 0.04935064935064937,
+      "fpr": 0.017045454545454586,
+      "f1": 0.07274895646988677
+    }
+  },
+  "current": {
+    "n": 234,
+    "positives": 24,
+    "mean_age": 41.72222222222222,
+    "risk_rate": 0.10256410256410256,
+    "flagged": 0.34615384615384615,
+    "tn": 148,
+    "fp": 62,
+    "fn": 5,
+    "tp": 19,
+    "precision": 0.2345679012345679,
+    "recall": 0.7916666666666666,
+    "fpr": 0.29523809523809524,
+    "f1": 0.3619047619047619,
+    "groups": {
+      "female": {
+        "n": 73,
+        "positives": 7,
+        "mean_age": 38.178082191780824,
+        "risk_rate": 0.0958904109589041,
+        "flagged": 0.3561643835616438,
+        "tn": 46,
+        "fp": 20,
+        "fn": 1,
+        "tp": 6,
+        "precision": 0.23076923076923078,
+        "recall": 0.8571428571428571,
+        "fpr": 0.30303030303030304,
+        "f1": 0.36363636363636365
+      },
+      "male": {
+        "n": 161,
+        "positives": 17,
+        "mean_age": 43.32919254658385,
+        "risk_rate": 0.10559006211180125,
+        "flagged": 0.3416149068322981,
+        "tn": 102,
+        "fp": 42,
+        "fn": 4,
+        "tp": 13,
+        "precision": 0.23636363636363636,
+        "recall": 0.7647058823529411,
+        "fpr": 0.2916666666666667,
+        "f1": 0.3611111111111111
+      }
+    },
+    "absolute_gaps": {
+      "flagged": 0.0145494767293457,
+      "recall": 0.09243697478991597,
+      "fpr": 0.011363636363636354,
+      "f1": 0.0025252525252525415
+    }
+  },
+  "alert_threshold": 0.45603864734299515
+}

@@ -1,0 +1,83 @@
+{
+  "history": [
+    {
+      "seconds": 6.0,
+      "state": "inactive",
+      "reference": 0.5700483091787439,
+      "current": 0.5700483091787439
+    },
+    {
+      "seconds": 17.1,
+      "state": "pending",
+      "reference": 0.5700483091787439,
+      "current": 0.3619047619047619
+    },
+    {
+      "seconds": 26.1,
+      "state": "firing",
+      "reference": 0.5700483091787439,
+      "current": 0.3619047619047619
+    }
+  ],
+  "rule": {
+    "state": "firing",
+    "name": "CreditF1Drop",
+    "query": "credit_f1{window=\"current\"} < ignoring (window) (0.8 * credit_f1{window=\"reference\"})",
+    "duration": 10,
+    "keepFiringFor": 0,
+    "labels": {
+      "severity": "warning"
+    },
+    "annotations": {
+      "description": "Текущая F1 = {{ $value }}. Проверьте долю плохих кредитов и сдвиг возраста.",
+      "summary": "F1 упала более чем на 20% относительно эталона"
+    },
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "CreditF1Drop",
+          "instance": "127.0.0.1:8004",
+          "job": "credit_monitor",
+          "severity": "warning"
+        },
+        "annotations": {
+          "description": "Текущая F1 = 0.3619047619047619. Проверьте долю плохих кредитов и сдвиг возраста.",
+          "summary": "F1 упала более чем на 20% относительно эталона"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-17T13:39:47.104000452Z",
+        "value": "3.619047619047619e-01"
+      }
+    ],
+    "health": "ok",
+    "evaluationTime": 0.000702065,
+    "lastEvaluation": "2026-12-17T16:39:57.105267521+03:00",
+    "type": "alerting"
+  },
+  "series": [
+    {
+      "metric": {
+        "__name__": "credit_f1",
+        "instance": "127.0.0.1:8004",
+        "job": "credit_monitor",
+        "window": "reference"
+      },
+      "value": [
+        1797514797.131,
+        "0.5700483091787439"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "credit_f1",
+        "instance": "127.0.0.1:8004",
+        "job": "credit_monitor",
+        "window": "current"
+      },
+      "value": [
+        1797514797.131,
+        "0.3619047619047619"
+      ]
+    }
+  ]
+}

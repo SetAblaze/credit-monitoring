@@ -1,0 +1,7 @@
+Checking prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking prometheus/alerts.yml
+  SUCCESS: 1 rules found
+

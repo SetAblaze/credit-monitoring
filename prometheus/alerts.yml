@@ -1,0 +1,11 @@
+groups:
+  - name: credit_quality
+    rules:
+      - alert: CreditF1Drop
+        expr: credit_f1{window="current"} < ignoring(window) (0.8 * credit_f1{window="reference"})
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "F1 упала более чем на 20% относительно эталона"
+          description: "Текущая F1 = {{ $value }}. Проверьте долю плохих кредитов и сдвиг возраста."
